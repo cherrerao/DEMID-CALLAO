@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SISMED | DEMID Callao</title>
+  <meta name="description" content="SISMED Callao – Dirección de Medicamentos, Insumos y Drogas (DEMID). Cronograma de distribución, disponibilidad y contactos de establecimientos.">
+  <link rel="icon" href="IMÁGENES/SISMED.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:ital,opsz,wght@1,9..144,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Nieve (solo tema navideño) -->
+  <canvas id="nieve" aria-hidden="true"></canvas>
+
+  <!-- Franja navideña -->
+  <div class="franja-navidad" role="note">
+    <span>🎄 El equipo DEMID Callao les desea <strong>Felices Fiestas</strong></span>
+    <span class="franja-sep">•</span>
+    <span id="cuenta-navidad">Faltan pocos días para Navidad</span>
+  </div>
+
+  <!-- Header -->
+  <header class="header" id="header">
+    <div class="header-inner">
+      <a href="#inicio" class="marca" aria-label="Ir al inicio">
+        <span class="marca-logo">
+          <img src="IMÁGENES/SISMED.png" alt="Logo SISMED">
+          <svg class="gorro" viewBox="0 0 64 52" aria-hidden="true">
+            <path d="M8 40 C14 18 30 4 50 6 C44 14 46 26 52 36 Z" fill="#c8102e"/>
+            <path d="M50 6 C56 10 58 16 57 22" stroke="#a50d26" stroke-width="3" fill="none"/>
+            <circle cx="57" cy="24" r="6" fill="#fff"/>
+            <rect x="2" y="36" width="54" height="12" rx="6" fill="#fff"/>
+          </svg>
+        </span>
+        <span class="marca-texto">
+          <strong>SISMED · DEMID Callao</strong>
+          <small>Dirección de Medicamentos, Insumos y Drogas</small>
+        </span>
+      </a>
+
+      <button class="menu-btn" id="menu-btn" aria-label="Abrir menú" aria-expanded="false" aria-controls="nav">
+        <span></span><span></span><span></span>
+      </button>
+
+      <nav class="nav" id="nav" aria-label="Principal">
+        <a href="#servicios">Servicios</a>
+        <a href="#cronograma">Cronograma</a>
+        <a href="#contactos">Contactos</a>
+        <a href="#avisos" class="nav-avisos">Avisos <span class="pill-nuevo">Nuevo</span></a>
+        <a href="#enlaces">Enlaces</a>
+        <a href="#contacto" class="nav-cta">✉️ Enviar ICI</a>
+        <button class="btn-nieve" id="btn-nieve" type="button" title="Activar o desactivar la nieve" aria-pressed="true">❄️</button>
+      </nav>
+    </div>
+    <div class="guirnalda" id="guirnalda" aria-hidden="true"></div>
+  </header>
+
+  <main>
+    <!-- Hero -->
+    <section class="hero" id="inicio">
+      <div class="hero-fondo" aria-hidden="true"></div>
+      <div class="adornos" aria-hidden="true">
+        <span class="adorno a1"></span><span class="adorno a2"></span><span class="adorno a3"></span>
+      </div>
+
+      <div class="hero-inner">
+        <div class="hero-texto">
+          <p class="hero-chip"><span class="dot"></span> Portal SISMED · Región Callao</p>
+          <p class="hero-saludo">¡Felices Fiestas!</p>
+          <h1>Gestión inteligente de medicamentos</h1>
+          <p class="hero-sub">Consulta el cronograma de distribución, la disponibilidad de productos y los contactos de cada establecimiento en un solo lugar.</p>
+          <div class="hero-acciones">
+            <a href="#cronograma" class="btn btn-primario">📅 Ver cronograma del mes</a>
+            <a href="#contactos" class="btn btn-secundario">🔎 Buscar un contacto</a>
+          </div>
+        </div>
+
+        <div class="carrusel" id="carrusel" aria-roledescription="carrusel" aria-label="Sedes y establecimientos">
+          <figure class="slide activo"><img src="IMÁGENES/IMAGEN_2.jpg" alt="Sede de la Dirección Regional de Salud del Callao"><figcaption>Sede DIRESA Callao</figcaption></figure>
+          <figure class="slide"><img src="IMÁGENES/IMAGEN_1.jpg" alt="Centro de Salud José Olaya" loading="lazy"><figcaption>C.S. José Olaya</figcaption></figure>
+          <figure class="slide"><img src="IMÁGENES/IMAGEN_3.jpg" alt="Centro de Salud La Punta" loading="lazy"><figcaption>C.S. La Punta</figcaption></figure>
+          <figure class="slide"><img src="IMÁGENES/IMAGEN_4.png" alt="Centro de Salud Bocanegra" loading="lazy"><figcaption>C.S. Bocanegra</figcaption></figure>
+          <button class="car-flecha izq" type="button" aria-label="Imagen anterior">‹</button>
+          <button class="car-flecha der" type="button" aria-label="Imagen siguiente">›</button>
+          <div class="car-puntos" role="tablist"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Servicios -->
+    <section class="seccion" id="servicios">
+      <div class="contenedor">
+        <header class="seccion-cab revelar">
+          <p class="eyebrow">Herramientas</p>
+          <h2>¿Qué puedes hacer en SISMED?</h2>
+          <p>Accesos directos a las consultas más usadas. Se abren en una pestaña nueva.</p>
+        </header>
+        <div class="servicios-grid">
+          <a class="servicio revelar" href="https://cherrerao.github.io/Disponibilidad-Callao/" target="_blank" rel="noopener">
+            <span class="servicio-icono"><img src="IMÁGENES/img_1.png" alt=""></span>
+            <h3>Gestión de Medicamentos</h3>
+            <p>Disponibilidad previa de los convenios de gestión 2026.</p>
+            <span class="servicio-ir">Abrir consulta <b>↗</b></span>
+          </a>
+          <a class="servicio revelar" href="https://app.powerbi.com/view?r=eyJrIjoiNjQwZDgxNDctYjJlNi00OTU0LWIyOTctNjY5YjU5NTBjZWM3IiwidCI6IjE5NmQ3OGZiLTc1YWUtNGE2OC04NzUzLWEyMWQwMTI3NzhkMSIsImMiOjR9" target="_blank" rel="noopener">
+            <span class="servicio-icono"><img src="IMÁGENES/img_2.png" alt=""></span>
+            <h3>Disponibilidad</h3>
+            <p>Disponibilidad en tiempo real en los establecimientos de salud.</p>
+            <span class="servicio-ir">Abrir tablero <b>↗</b></span>
+          </a>
+          <a class="servicio revelar" href="https://cherrerao.github.io/TIPO_CONSUMO/" target="_blank" rel="noopener">
+            <span class="servicio-icono"><img src="IMÁGENES/img_3.png" alt=""></span>
+            <h3>Digitación</h3>
+            <p>Consulta el tipo de salida registrado en tu centro de salud.</p>
+            <span class="servicio-ir">Abrir consulta <b>↗</b></span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Cronograma -->
+    <section class="seccion seccion-alt" id="cronograma">
+      <div class="contenedor">
+        <header class="seccion-cab revelar">
+          <p class="eyebrow">Distribución</p>
+          <h2>Cronograma de distribución</h2>
+          <p>Establecimientos de salud del Callao. Toca la imagen para verla en grande.</p>
+        </header>
+        <div class="crono-card revelar">
+          <button class="crono-img" id="crono-abrir" type="button" aria-label="Ampliar cronograma">
+            <img src="IMÁGENES/DISTRIBUCIÓN (1).JPG" alt="Cronograma de distribución de productos farmacéuticos, dispositivos médicos y productos sanitarios">
+            <span class="crono-zoom">🔍 Ampliar</span>
+          </button>
+          <div class="crono-acciones">
+            <button class="btn btn-primario" id="crono-abrir-2" type="button">🔍 Ver en pantalla completa</button>
+            <a class="btn btn-borde" href="IMÁGENES/DISTRIBUCIÓN (1).JPG" download>⬇️ Descargar imagen</a>
+          </div>
+          <p class="crono-nota">¿Dudas con tu fecha? Comunícate con el responsable del almacén: <strong>001</strong> Medicamentos · <strong>057</strong> Insumos · <strong>060</strong> Cadena de frío.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contactos -->
+    <section class="seccion" id="contactos">
+      <div class="contenedor">
+        <header class="seccion-cab revelar">
+          <p class="eyebrow">Directorio</p>
+          <h2>Contactos responsables de establecimientos</h2>
+          <p>Busca por establecimiento, responsable, correo o teléfono. Filtra por red.</p>
+        </header>
+
+        <div class="directorio revelar">
+          <div class="dir-controles">
+            <label class="buscador">
+              <span aria-hidden="true">🔎</span>
+              <input type="search" id="buscar" placeholder="Ej.: Bonilla, Márquez, químico…" autocomplete="off" aria-label="Buscar en el directorio">
+            </label>
+            <div class="chips" id="chips" role="group" aria-label="Filtrar por red"></div>
+          </div>
+          <p class="dir-resumen" id="dir-resumen" aria-live="polite">Cargando contactos…</p>
+          <div class="tabla-wrap">
+            <table class="tabla" id="tabla">
+              <thead><tr id="tabla-cab"></tr></thead>
+              <tbody id="tabla-cuerpo"></tbody>
+            </table>
+          </div>
+          <p class="dir-vacio" id="dir-vacio" hidden>No hay resultados. Prueba con otra palabra o elige “Todas”.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Avisos -->
+    <section class="seccion seccion-alt" id="avisos">
+      <div class="contenedor">
+        <header class="seccion-cab revelar">
+          <p class="eyebrow">Avisos <span class="pill-nuevo">Nuevo</span></p>
+          <h2>Guías rápidas para los centros</h2>
+          <p>Procedimientos frecuentes con video de ejemplo.</p>
+        </header>
+        <div class="avisos-grid">
+          <article class="aviso revelar">
+            <div class="aviso-icono">✅</div>
+            <h3>Transferencia correcta entre centros</h3>
+            <p>Así se registra una transferencia entre establecimientos:</p>
+            <ol class="pasos">
+              <li><b>Ingreso:</b> selecciona <mark>Distribución</mark>.</li>
+              <li><b>Número de GR:</b> usa tu correlativo habitual.</li>
+              <li><b>Salida:</b> selecciona <mark>Devolución por sobrestock</mark>.</li>
+            </ol>
+            <button class="btn btn-primario btn-sm" type="button" data-video="transferencia_centros.mp4" data-titulo="Ejemplo: Transferencia entre centros">▶ Ver video ejemplo</button>
+          </article>
+          <article class="aviso revelar">
+            <div class="aviso-icono">📦</div>
+            <h3>Cierre y envío del ICI mensual</h3>
+            <p>Video para que los centros realicen correctamente el cierre y envío de la información mensual del ICI.</p>
+            <ol class="pasos">
+              <li>Realiza el cierre del mes en el sistema.</li>
+              <li>Genera el ICI virtual.</li>
+              <li>Envíalo al correo <b>demidcallao@gmail.com</b>.</li>
+            </ol>
+            <button class="btn btn-primario btn-sm" type="button" data-video="Cierre_y_envio_virtual_ICI.mp4" data-titulo="Ejemplo: Cierre y envío de ICI mensual">▶ Ver video de cierre ICI</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Nosotros -->
+    <section class="seccion" id="nosotros">
+      <div class="contenedor nosotros revelar">
+        <img src="IMÁGENES/diresa.png" alt="Logo DIRESA Callao" class="nosotros-logo">
+        <div>
+          <p class="eyebrow">Nosotros</p>
+          <h2>Sobre DEMID Callao</h2>
+          <p>La Dirección Ejecutiva de Medicamentos, Insumos y Drogas (DEMID) regula, supervisa y garantiza el uso seguro y eficiente de medicamentos e insumos médicos en la región Callao.</p>
+          <ul class="lista-check">
+            <li>Supervisión de establecimientos farmacéuticos</li>
+            <li>Autorización y control de boticas y farmacias</li>
+            <li>Vigilancia sanitaria y capacitación</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Noticias + Enlaces -->
+    <section class="seccion seccion-alt" id="enlaces">
+      <div class="contenedor dos-col">
+        <div class="revelar">
+          <p class="eyebrow">Novedades</p>
+          <h2>Noticias DIRESA Callao</h2>
+          <ul class="noticias">
+            <li><time>05 dic 2026</time><span>DIRESA Callao intensifica acciones de control vectorial contra el dengue en Ventanilla</span></li>
+            <li><time>20 nov 2026</time><span>Actualización de la Norma Técnica de Salud para el Control del Crecimiento y Desarrollo (CRED)</span></li>
+            <li><time>06 nov 2026</time><span>DIRESA Callao recomienda medidas preventivas para reducir riesgos de enfermedades</span></li>
+          </ul>
+          <a href="https://www.gob.pe/institucion/regioncallao-diresa/noticias" target="_blank" rel="noopener" class="enlace-flecha">Ver todas las noticias →</a>
+        </div>
+        <div class="revelar">
+          <p class="eyebrow">Accesos</p>
+          <h2>Enlaces rápidos</h2>
+          <div class="enlaces">
+            <a href="https://www.diresacallao.gob.pe/" target="_blank" rel="noopener"><span>🏥</span>DIRESA Callao</a>
+            <a href="https://drive.google.com/drive/u/0/folders/1JrpQUfleNj7cBqK4qwfgTtBDn5F8z8ic" target="_blank" rel="noopener"><span>📘</span>Manuales SISMED</a>
+            <a href="https://drive.google.com/drive/u/0/folders/1tq0Hjh8RuHD_ATv-HDn5mcwxwBupp4nf" target="_blank" rel="noopener"><span>💲</span>Catálogo y precios</a>
+            <a href="https://mail.google.com/mail/?view=cm&to=demidcallao@gmail.com&su=ICI%20Virtual" target="_blank" rel="noopener"><span>✉️</span>Contacto por email</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contacto ICI -->
+    <section class="seccion" id="contacto">
+      <div class="contenedor">
+        <div class="ici-card revelar">
+          <div>
+            <p class="eyebrow eyebrow-claro">Envío del ICI virtual</p>
+            <h2>demidcallao@gmail.com</h2>
+            <p>Este correo es <strong>solo para el envío del ICI virtual</strong>. No se atenderán otras consultas por este medio.</p>
+          </div>
+          <div class="ici-acciones">
+            <a href="https://mail.google.com/mail/?view=cm&to=demidcallao@gmail.com&su=ICI%20Virtual" target="_blank" rel="noopener" class="btn btn-blanco">📧 Enviar ICI por Gmail</a>
+            <button class="btn btn-transparente" type="button" id="copiar-correo">📋 Copiar correo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="contenedor footer-inner">
+      <div class="footer-logos">
+        <a href="https://www.minsa.gob.pe/" target="_blank" rel="noopener"><img src="IMÁGENES/Minsa.png" alt="MINSA"></a>
+        <a href="https://www.sis.gob.pe/" target="_blank" rel="noopener"><img src="IMÁGENES/SIS.png" alt="SIS"></a>
+        <a href="https://www.diresacallao.gob.pe/" target="_blank" rel="noopener"><img src="IMÁGENES/diresa.png" alt="DIRESA Callao"></a>
+      </div>
+      <p class="footer-fiestas">🎁 ¡Feliz Navidad y próspero Año Nuevo!</p>
+      <p>© <span id="anio">2026</span> SISMED – DEMID Callao. Todos los derechos reservados.</p>
+    </div>
+  </footer>
+
+  <!-- Aviso flotante discreto -->
+  <div class="toast" id="toast" role="status" hidden>
+    <span class="toast-icono">🆕</span>
+    <div><strong>2 guías nuevas</strong><br><small>Transferencias y cierre del ICI</small></div>
+    <a href="#avisos" class="toast-ver" id="toast-ver">Ver</a>
+    <button class="toast-cerrar" id="toast-cerrar" type="button" aria-label="Cerrar aviso">✕</button>
+  </div>
+
+  <button class="arriba" id="arriba" type="button" aria-label="Volver arriba">↑</button>
+
+  <!-- Modal de video -->
+  <div class="modal" id="modal-video" hidden>
+    <div class="modal-caja" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+      <button class="modal-cerrar" type="button" data-cerrar aria-label="Cerrar">✕</button>
+      <h3 id="modal-titulo"></h3>
+      <video id="modal-video-el" controls playsinline></video>
+      <p class="modal-mensaje" id="modal-video-mensaje" hidden></p>
+    </div>
+  </div>
+
+  <!-- Visor del cronograma -->
+  <div class="modal modal-imagen" id="modal-crono" hidden>
+    <button class="modal-cerrar" type="button" data-cerrar aria-label="Cerrar">✕</button>
+    <img src="IMÁGENES/DISTRIBUCIÓN (1).JPG" alt="Cronograma de distribución en tamaño completo">
+  </div>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.17.4/xlsx.full.min.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+</html>

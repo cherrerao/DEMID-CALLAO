@@ -490,3 +490,35 @@ mark.hl { background: #fff1b8; color: inherit; padding: 0 2px; border-radius: 3p
   *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
   .revelar { opacity: 1; transform: none; }
 }
+
+/* Aviso de cronograma finalizado */
+.crono-fin {
+  text-align: center;
+  padding: 48px 24px;
+}
+.crono-fin-icono {
+  display: block;
+  font-size: 3rem;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+.crono-fin-estado {
+  display: inline-block;
+  padding: 6px 16px;
+  border-radius: 999px;
+  background: #dcfce7;
+  color: #166534;
+  font-size: 0.85rem;
+  font-weight: 700;
+}
+.crono-fin h3 {
+  margin: 16px 0 8px;
+  font-size: 1.5rem;
+}
+.crono-fin-texto {
+  max-width: 520px;
+  margin: 0 auto 24px;
+  line-height: 1.6;
+}
+
+
